@@ -1,0 +1,83 @@
+{
+  "spriteSheet": "sprites.jpg",
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "columns": 8,
+  "rows": 7,
+  "totalFrames": 56,
+  "defaultState": "IDLE",
+  "states": {
+    "IDLE": {
+      "name": "待机",
+      "startFrame": 0,
+      "endFrame": 7,
+      "loop": true,
+      "fps": 10
+    },
+    "CODING": {
+      "name": "编码",
+      "startFrame": 8,
+      "endFrame": 23,
+      "loop": true,
+      "fps": 15
+    },
+    "RUNNING": {
+      "name": "运行",
+      "startFrame": 24,
+      "endFrame": 31,
+      "loop": true,
+      "fps": 20
+    },
+    "THINKING": {
+      "name": "思考",
+      "startFrame": 32,
+      "endFrame": 39,
+      "loop": true,
+      "fps": 8
+    },
+    "ERROR": {
+      "name": "错误",
+      "startFrame": 40,
+      "endFrame": 47,
+      "loop": true,
+      "fps": 12
+    },
+    "DONE": {
+      "name": "完成",
+      "startFrame": 48,
+      "endFrame": 55,
+      "loop": false,
+      "fps": 15
+    },
+    "SLEEP": {
+      "name": "睡眠",
+      "startFrame": 0,
+      "endFrame": 7,
+      "loop": true,
+      "fps": 3,
+      "particles": ["ZZZ"]
+    }
+  },
+  "particleEffects": {
+    "SLEEP": {
+      "type": "text",
+      "text": "Z",
+      "interval": 30,
+      "count": 1,
+      "vx": [-0.5, 0.5],
+      "vy": [-1.5, -0.5],
+      "maxLife": 60,
+      "size": [12, 20]
+    },
+    "THINKING": {
+      "type": "text",
+      "text": ".",
+      "interval": 20,
+      "count": 1,
+      "vx": [-0.3, 0.3],
+      "vy": [-0.5, -0.2],
+      "maxLife": 40,
+      "size": 10
+    }
+  }
+}

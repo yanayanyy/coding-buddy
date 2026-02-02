@@ -1,0 +1,12 @@
+.draggable-window {
+  width: 100vw;
+  height: 100vh;
+  -webkit-app-region: drag;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+canvas {
+  display: block;
+}

@@ -1,0 +1,99 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["meta", "spriteSheet", "animations"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["name", "author", "version", "renderType", "framerate"],
+      "properties": {
+        "name": { "type": "string" },
+        "author": { "type": "string" },
+        "version": { "type": "string" },
+        "description": { "type": "string" },
+        "renderType": { "enum": ["2d", "2.5d"] },
+        "framerate": { "type": "number", "minimum": 1 },
+        "schemaVersion": { "enum": ["1.0", "2.0"] }
+      }
+    },
+    "spriteSheet": {
+      "type": "object",
+      "required": ["file", "width", "height", "rows", "cols", "totalFrames"],
+      "properties": {
+        "file": { "type": "string" },
+        "width": { "type": "number", "minimum": 1 },
+        "height": { "type": "number", "minimum": 1 },
+        "rows": { "type": "number", "minimum": 1 },
+        "cols": { "type": "number", "minimum": 1 },
+        "totalFrames": { "type": "number", "minimum": 1 }
+      }
+    },
+    "animations": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["startFrame", "endFrame", "fps", "loop"],
+        "properties": {
+          "startFrame": { "type": "number", "minimum": 0 },
+          "endFrame": { "type": "number", "minimum": 0 },
+          "fps": { "type": "number", "minimum": 1 },
+          "loop": { "type": "boolean" },
+          "priority": { "type": "number" }
+        }
+      }
+    },
+    "processing": {
+      "type": "object",
+      "properties": {
+        "chromaKey": {
+          "type": "object",
+          "required": ["algorithm", "targetColor", "tolerance"],
+          "properties": {
+            "algorithm": { "enum": ["yuv", "hsl", "classic", "aggressive"] },
+            "targetColor": {
+              "type": "object",
+              "required": ["r", "g", "b"],
+              "properties": {
+                "r": { "type": "number", "minimum": 0, "maximum": 255 },
+                "g": { "type": "number", "minimum": 0, "maximum": 255 },
+                "b": { "type": "number", "minimum": 0, "maximum": 255 }
+              }
+            },
+            "tolerance": { "type": "number", "minimum": 0, "maximum": 255 },
+            "feathering": { "type": "number", "minimum": 0, "maximum": 1 },
+            "adaptiveTolerance": { "type": "boolean" }
+          }
+        },
+        "gridRemoval": {
+          "type": "object",
+          "required": ["enabled"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "threshold": { "type": "number", "minimum": 0, "maximum": 255 },
+            "maxLineWidth": { "type": "number", "minimum": 1, "maximum": 100 },
+            "gridType": { "enum": ["auto", "horizontal", "vertical", "both"] }
+          }
+        },
+        "resolution": {
+          "type": "object",
+          "required": ["targetWidth", "targetHeight", "quality"],
+          "properties": {
+            "targetWidth": { "type": "number", "minimum": 0 },
+            "targetHeight": { "type": "number", "minimum": 0 },
+            "quality": { "enum": ["low", "medium", "high"] },
+            "maintainAspectRatio": { "type": "boolean" }
+          }
+        },
+        "optimization": {
+          "type": "object",
+          "required": ["useImageBitmap", "bitmapMode"],
+          "properties": {
+            "useImageBitmap": { "type": "boolean" },
+            "bitmapMode": { "enum": ["all", "currentAnimation", "none"] },
+            "cacheSizeLimit": { "type": "number", "minimum": 0 }
+          }
+        }
+      }
+    }
+  }
+}

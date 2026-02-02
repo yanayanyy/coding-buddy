@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "name": "派蒙",
+    "author": "yetone",
+    "version": "1.0",
+    "description": "派蒙 - Genshin Impact character pet",
+    "renderType": "2.5d",
+    "framerate": 60
+  },
+  "spriteSheet": {
+    "file": "sprites.jpg",
+    "width": 4416,
+    "height": 3840,
+    "rows": 7,
+    "cols": 8,
+    "totalFrames": 56
+  },
+  "animations": {
+    "0": {
+      "startFrame": 0,
+      "endFrame": 7,
+      "fps": 8,
+      "loop": true
+    },
+    "30": {
+      "startFrame": 8,
+      "endFrame": 15,
+      "fps": 12,
+      "loop": true
+    },
+    "10": {
+      "startFrame": 16,
+      "endFrame": 23,
+      "fps": 12,
+      "loop": true
+    },
+    "20": {
+      "startFrame": 24,
+      "endFrame": 31,
+      "fps": 16,
+      "loop": true
+    },
+    "40": {
+      "startFrame": 32,
+      "endFrame": 39,
+      "fps": 8,
+      "loop": false
+    },
+    "50": {
+      "startFrame": 40,
+      "endFrame": 47,
+      "fps": 12,
+      "loop": false
+    }
+  }
+}
